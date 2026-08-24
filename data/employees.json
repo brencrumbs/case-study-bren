@@ -1,0 +1,92 @@
+[
+  {
+    "id": "E-101",
+    "name": "Alicia Chen",
+    "role": "Senior Product Manager",
+    "manager": "Priya Shah",
+    "location": "New York, NY",
+    "leaveBalance": 14,
+    "contractType": "Full-time"
+  },
+  {
+    "id": "E-102",
+    "name": "Marcus Bell",
+    "role": "Software Engineer",
+    "manager": "Derek Moore",
+    "location": "Austin, TX",
+    "leaveBalance": 11,
+    "contractType": "Full-time"
+  },
+  {
+    "id": "E-103",
+    "name": "Nadia Ortiz",
+    "role": "Finance Analyst",
+    "manager": "Lena Brooks",
+    "location": "Chicago, IL",
+    "leaveBalance": 9,
+    "contractType": "Full-time"
+  },
+  {
+    "id": "E-104",
+    "name": "Jordan Patel",
+    "role": "Operations Lead",
+    "manager": "Ava Thompson",
+    "location": "Seattle, WA",
+    "leaveBalance": 7,
+    "contractType": "Full-time"
+  },
+  {
+    "id": "E-105",
+    "name": "Sofia Nguyen",
+    "role": "UX Designer",
+    "manager": "Rohan Singh",
+    "location": "Remote – Denver, CO",
+    "leaveBalance": 13,
+    "contractType": "Full-time"
+  },
+  {
+    "id": "E-106",
+    "name": "Elijah Martin",
+    "role": "Sales Manager",
+    "manager": "Maya Johnson",
+    "location": "Boston, MA",
+    "leaveBalance": 10,
+    "contractType": "Full-time"
+  },
+  {
+    "id": "E-107",
+    "name": "Tara Wilson",
+    "role": "HR Coordinator",
+    "manager": "Carmen Lopez",
+    "location": "Miami, FL",
+    "leaveBalance": 8,
+    "contractType": "Contract"
+  },
+  {
+    "id": "E-108",
+    "name": "Daniel Flores",
+    "role": "Customer Success Manager",
+    "manager": "Mila Patel",
+    "location": "Los Angeles, CA",
+    "leaveBalance": 6,
+    "contractType": "Full-time"
+  },
+  {
+    "id": "E-109",
+    "name": "Rachel Green",
+    "role": "Business Analyst",
+    "manager": "Henry Foster",
+    "location": "Remote – Atlanta, GA",
+    "leaveBalance": 12,
+    "contractType": "Full-time"
+  },
+  {
+    "id": "E-110",
+    "name": "Omar Hassan",
+    "role": "Recruiting Partner",
+    "manager": "Leslie Kim",
+    "location": "San Francisco, CA",
+    "leaveBalance": 15,
+    "contractType": "Full-time"
+  }
+]

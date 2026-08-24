@@ -1,0 +1,51 @@
+[
+  {
+    "id": "P-01",
+    "category": "leave",
+    "title": "Annual Leave Balances",
+    "summary": "Employees can view current leave balances and confirm scheduling windows based on the latest approved records.",
+    "text": "Eligible employees accrue annual paid leave over time and can check remaining balances through the HR system. Manager approval is required for scheduled time off, and balance updates are refreshed periodically."
+  },
+  {
+    "id": "P-02",
+    "category": "employment_verification",
+    "title": "Employment Verification Procedures",
+    "summary": "Standard verification letters are issued for active employees in good standing.",
+    "text": "Employment verification letters are issued for active employees who have an approved request. The standard processing time is up to two business days, and letters can be generated from the employee record."
+  },
+  {
+    "id": "P-03",
+    "category": "payroll",
+    "title": "Payroll Schedule Overview",
+    "summary": "Payroll calendars and pay dates are published in advance and can be shared with employees on request.",
+    "text": "Payroll schedules are issued before each cycle and are aligned with company pay dates. Employees can review the current pay period calendar and ask basic questions about timing and processing windows."
+  },
+  {
+    "id": "P-04",
+    "category": "policy",
+    "title": "Remote Work Policy Guidance",
+    "summary": "Remote work and wellness guidance is shared with employees through the current policy handbook.",
+    "text": "Remote work policy guidance is issued by role and team. Employees can review the current policy language to confirm eligibility, process steps, and documentation requirements."
+  },
+  {
+    "id": "P-05",
+    "category": "benefits",
+    "title": "Benefits Enrollment",
+    "summary": "Benefits enrollment windows are tied to eligibility dates and current employment status.",
+    "text": "Employees may enroll in employer-sponsored benefits during the open enrollment period or after a qualifying change in status. Eligibility is confirmed through the HR and payroll records."
+  },
+  {
+    "id": "P-06",
+    "category": "onboarding",
+    "title": "Onboarding Checklist",
+    "summary": "New hires complete equipment, orientation, and documentation tasks before their start date.",
+    "text": "New hires can review the onboarding checklist to confirm what items are complete, what remains, and how to request any necessary equipment or documents."
+  },
+  {
+    "id": "P-07",
+    "category": "expense_policy",
+    "title": "Travel Reimbursement Policy",
+    "summary": "Business travel reimbursement is processed according to approved policy and required documentation.",
+    "text": "Approved business travel expenses may be reimbursable if they meet policy rules and include the necessary receipt documentation. Employees can confirm eligibility before submitting the request."
+  }
+]

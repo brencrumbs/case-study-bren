@@ -1,0 +1,82 @@
+[
+  {
+    "id": "HR-2001",
+    "channel": "Email",
+    "employeeId": "E-101",
+    "subject": "Leave balance check",
+    "body": "Hi HR, I want to confirm how many vacation days I have remaining for this year and whether I can schedule time off in September.",
+    "timestamp": "2026-08-24T08:15:00Z"
+  },
+  {
+    "id": "HR-2002",
+    "channel": "Slack",
+    "employeeId": "E-102",
+    "subject": "Employment verification letter request",
+    "body": "Hi team, I need an employment verification letter for a mortgage application. Please confirm my employment status and start date.",
+    "timestamp": "2026-08-24T09:00:00Z"
+  },
+  {
+    "id": "HR-2003",
+    "channel": "Email",
+    "employeeId": "E-103",
+    "subject": "Payroll schedule question",
+    "body": "Could you confirm the upcoming payroll dates and the pay period for this month? I want to plan my cash flow.",
+    "timestamp": "2026-08-24T09:45:00Z"
+  },
+  {
+    "id": "HR-2004",
+    "channel": "Slack",
+    "employeeId": "E-104",
+    "subject": "Onboarding status update",
+    "body": "I’m a new hire and want to confirm whether my equipment and onboarding forms are still pending before my first week starts.",
+    "timestamp": "2026-08-24T10:10:00Z"
+  },
+  {
+    "id": "HR-2005",
+    "channel": "Email",
+    "employeeId": "E-105",
+    "subject": "Policy clarification",
+    "body": "Can someone confirm whether remote work days are counted against the wellness allowance under the current policy guidance?",
+    "timestamp": "2026-08-24T10:35:00Z"
+  },
+  {
+    "id": "HR-2006",
+    "channel": "Email",
+    "employeeId": "E-106",
+    "subject": "Benefits enrollment question",
+    "body": "I am checking whether I am eligible to enroll in the health plan this cycle after my promotion and would like the current enrollment window.",
+    "timestamp": "2026-08-24T11:25:00Z"
+  },
+  {
+    "id": "HR-2007",
+    "channel": "Slack",
+    "employeeId": "E-107",
+    "subject": "Expense reimbursement guidance",
+    "body": "Please confirm which travel-related expenses are eligible for reimbursement and what receipts are required for submission.",
+    "timestamp": "2026-08-24T12:00:00Z"
+  },
+  {
+    "id": "HR-2008",
+    "channel": "Email",
+    "employeeId": "E-108",
+    "subject": "Manager approval status",
+    "body": "I submitted a time-off request last week and would like to confirm the manager approval status and next steps.",
+    "timestamp": "2026-08-24T12:40:00Z"
+  },
+  {
+    "id": "HR-2009",
+    "channel": "Slack",
+    "employeeId": "E-109",
+    "subject": "Benefits plan summary",
+    "body": "I need a quick summary of the available medical plan options and the enrollment requirements for new hires.",
+    "timestamp": "2026-08-24T13:20:00Z"
+  },
+  {
+    "id": "HR-2010",
+    "channel": "Email",
+    "employeeId": "E-110",
+    "subject": "New hire equipment request",
+    "body": "I am starting soon and need to confirm the equipment list and whether my laptop and monitor are included in the onboarding setup.",
+    "timestamp": "2026-08-24T14:05:00Z"
+  }
+]
