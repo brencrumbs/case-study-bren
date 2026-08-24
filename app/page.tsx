@@ -1,15 +1,15 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { AuditTimeline } from "@/components/AuditTimeline";
+import { DashboardShell } from "@/components/DashboardShell";
 import { EscalationCard } from "@/components/EscalationCard";
 import { InboxList } from "@/components/InboxList";
-import { FollowUpClosure } from "@/components/FollowUpClosure";
-import { OperationsPlanner } from "@/components/OperationsPlanner";
 import { ResolutionCard } from "@/components/ResolutionCard";
 import { TicketDetail } from "@/components/TicketDetail";
 import { TriageCard } from "@/components/TriageCard";
 import { WorkflowOrchestrator } from "@/components/WorkflowOrchestrator";
+import { WorkflowProcessing } from "@/components/WorkflowProcessing";
 import { getSeedMessages, resolveTicket } from "@/lib/agentEngine";
 import type { AgentResult, HRMessage } from "@/types";
 
@@ -19,6 +19,8 @@ export default function Home() {
   const [messages] = useState<HRMessage[]>(initialMessages);
   const [results, setResults] = useState<Record<string, AgentResult>>({});
   const [drafts, setDrafts] = useState<Record<string, string>>({});
+  const [processingTicketId, setProcessingTicketId] = useState<string | null>(null);
+  const [processingStage, setProcessingStage] = useState(0);
   const [selectedId, setSelectedId] = useState<string | null>(initialMessages[0]?.id ?? null);
   const [filter, setFilter] = useState<"All" | "Auto-Resolved" | "Needs Review" | "Pending">("All");
 
@@ -28,15 +30,34 @@ export default function Home() {
   );
 
   const selectedResult = selectedId ? results[selectedId] ?? null : null;
+  const processingTicket = processingTicketId ? messages.find((message) => message.id === processingTicketId) ?? null : null;
+  const processingStages = processingTicket ? resolveTicket(processingTicket).workflowStages : [];
+
+  useEffect(() => {
+    if (!processingTicketId || processingStages.length === 0) return;
+    const timer = window.setTimeout(() => {
+      if (processingStage < processingStages.length - 1) {
+        setProcessingStage((current) => current + 1);
+      } else {
+        const ticket = messages.find((message) => message.id === processingTicketId);
+        if (ticket) {
+          const resolved = resolveTicket(ticket);
+          setResults((prev) => ({ ...prev, [ticket.id]: resolved }));
+          setDrafts((prev) => ({ ...prev, [ticket.id]: resolved.responseDraft }));
+        }
+        setProcessingTicketId(null);
+      }
+    }, 650);
+    return () => window.clearTimeout(timer);
+  }, [messages, processingStage, processingStages.length, processingTicketId]);
 
   const handleRunAutopilot = (ticketId: string) => {
     const ticket = messages.find((message) => message.id === ticketId);
     if (!ticket) return;
 
-    const resolved = resolveTicket(ticket);
     setSelectedId(ticketId);
-    setResults((prev) => ({ ...prev, [ticketId]: resolved }));
-    setDrafts((prev) => ({ ...prev, [ticketId]: resolved.responseDraft }));
+    setProcessingTicketId(ticketId);
+    setProcessingStage(0);
   };
 
   const handleOverride = (forceRoute: "Auto-Resolve" | "Needs Review") => {
@@ -75,6 +96,8 @@ export default function Home() {
   const handleReset = () => {
     setResults({});
     setDrafts({});
+    setProcessingTicketId(null);
+    setProcessingStage(0);
     setSelectedId(messages[0]?.id ?? null);
   };
 
@@ -88,43 +111,9 @@ export default function Home() {
     });
   };
 
-  const handleClosureStateChange = (state: string, label: string) => {
-    if (!selectedId) return;
-    setResults((prev) => {
-      const current = prev[selectedId];
-      if (!current) return prev;
-      const status = state === "reopened" || state === "missing-info" ? "warning" : state === "scheduled" ? "workflow" : "completed";
-      return {
-        ...prev,
-        [selectedId]: {
-          ...current,
-          audit: [...current.audit, { time: new Date().toISOString(), label, status }],
-        },
-      };
-    });
-  };
-
   return (
-    <main className="min-h-screen bg-slate-100 text-slate-900">
-      <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-        <header className="mb-6 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-          <div className="flex flex-col gap-4 xl:flex-row xl:items-center xl:justify-between">
-            <div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-indigo-600">HR Shared Inbox</p>
-              <h1 className="mt-2 text-3xl font-semibold tracking-tight text-slate-900">Operations workflow dashboard</h1>
-            </div>
-
-            <div className="flex items-center gap-3">
-              <button
-                type="button"
-                onClick={handleReset}
-                className="rounded-full border border-slate-200 bg-slate-100 px-4 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-200"
-              >
-                Reset queue
-              </button>
-            </div>
-          </div>
-        </header>
+    <DashboardShell eyebrow="HR Shared Inbox" title="Inbox & triage" description="Review requests, run the workflow, and keep every decision visible.">
+      <div className="mb-5 flex justify-end"><button type="button" onClick={handleReset} className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 shadow-sm transition hover:bg-slate-50">Reset queue</button></div>
 
         <div className="mb-6 grid gap-4 md:grid-cols-4">
           <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
@@ -161,6 +150,7 @@ export default function Home() {
           />
 
           <div className="space-y-6">
+            {processingTicket && <WorkflowProcessing stages={processingStages} activeIndex={processingStage} ticketSubject={processingTicket.subject} />}
             <TicketDetail ticket={selectedTicket} result={selectedResult} onOverride={handleOverride} />
             <WorkflowOrchestrator result={selectedResult} />
             <TriageCard result={selectedResult} />
@@ -177,13 +167,8 @@ export default function Home() {
               />
             </div>
             <AuditTimeline result={selectedResult} />
-            <FollowUpClosure key={selectedId ?? "empty"} ticket={selectedTicket} result={selectedResult} onStateChange={handleClosureStateChange} />
           </div>
         </div>
-        <div className="mt-6">
-          <OperationsPlanner messages={messages} results={results} onRunTicket={handleRunAutopilot} />
-        </div>
-      </div>
-    </main>
+    </DashboardShell>
   );
 }

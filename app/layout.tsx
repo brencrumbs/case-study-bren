@@ -14,7 +14,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "HR Shared Inbox Autopilot",
-  description: "Frontend-only demo of an HR inbox autonomous triage, resolution, and escalation workflow.",
+  description: "HR operations workspace for ticket triage, cross-ticket planning, and follow-up automation.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

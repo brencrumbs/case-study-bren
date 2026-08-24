@@ -68,10 +68,17 @@ export function InboxList({
           const isSelected = selectedId === message.id;
 
           return (
-            <button
+            <div
               key={message.id}
-              type="button"
+              role="button"
+              tabIndex={0}
               onClick={() => onSelect(message.id)}
+              onKeyDown={(event) => {
+                if (event.key === "Enter" || event.key === " ") {
+                  event.preventDefault();
+                  onSelect(message.id);
+                }
+              }}
               className={`w-full rounded-xl border p-3 text-left transition ${
                 isSelected
                   ? "border-indigo-200 bg-indigo-50"
@@ -114,7 +121,7 @@ export function InboxList({
                   Run workflow
                 </button>
               </div>
-            </button>
+            </div>
           );
         })}
       </div>

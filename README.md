@@ -11,6 +11,13 @@ A frontend-only HR operations dashboard that demonstrates how routine employee i
 - Action trigger and finalization
 - Human review routing when needed
 
+## Workspace pages
+
+- `/` for inbox triage and staged ticket execution
+- `/planner` for cross-ticket operational planning and replanning
+- `/follow-up` for post-resolution lifecycle automation
+- `/activity` for the shared audit record
+
 ## Features
 
 - Split-pane inbox and case workspace
